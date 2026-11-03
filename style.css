@@ -60,7 +60,8 @@ header.site .container {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 60px;
+  max-width: 1120px;
+  min-height: 60px;
 }
 
 .brand {
@@ -129,15 +130,18 @@ h3 { font-size: 1.1rem; margin: 0; }
 .lede { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; }
 
 /* ---------- About ---------- */
-.header-art {
-  display: block;
+.home-container { max-width: 1100px; }
+.doodle-banner {
   width: 100%;
-  height: auto;
-  max-height: 220px;
-  object-fit: cover;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  height: clamp(190px, 24vw, 500px);
+  background: url("assets/doodle-header-ink-v2.png") center / 100% 100% no-repeat;
 }
+.doodle-banner + main { padding-top: 32px; }
+.home-page .doodle-banner + main { padding-top: 0; }
+:root[data-theme="dark"] .doodle-banner { filter: invert(1); }
+.home-container > p:not(.resume-link),
+.home-container > .intro-layout { max-width: 840px; }
+.home-intro { margin: 0; color: var(--text); }
 .intro-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 190px;
@@ -145,8 +149,6 @@ h3 { font-size: 1.1rem; margin: 0; }
   gap: 32px;
   margin-top: 32px;
 }
-.hero { display: flex; flex-direction: column; gap: 8px; }
-.hero .lede { margin-bottom: 0; }
 .profile-photo {
   display: block;
   width: 190px;
@@ -210,14 +212,38 @@ h3 { font-size: 1.1rem; margin: 0; }
 .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
 /* ---------- Projects and publications ---------- */
+.work-page .container { max-width: 1080px; }
 .project-list, .publication-list {
   display: grid;
-  gap: 16px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .project, .publication { scroll-margin-top: 88px; }
+.work-item {
+  display: grid;
+  grid-template-columns: minmax(230px, 34%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  padding: 30px 0;
+  border-top: 1px solid var(--border);
+}
+.work-item.text-only { grid-template-columns: minmax(0, 1fr); }
+.work-item:last-child { border-bottom: 1px solid var(--border); }
+.work-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  box-shadow: 0 9px 25px rgb(24 36 52 / 8%);
+}
+.work-copy { min-width: 0; }
+.work-copy p { line-height: 1.6; }
 .project-head {
   display: flex;
   flex-wrap: wrap;
@@ -230,12 +256,12 @@ h3 { font-size: 1.1rem; margin: 0; }
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
 }
 .project p, .publication p { margin-bottom: 12px; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .project-links a, .publication a { font-size: 0.92rem; font-weight: 600; }
-.publication h3 { margin: 4px 0 8px; }
+.publication h3 { margin: 5px 0 10px; font-size: 1.35rem; }
 .publication-meta {
   color: var(--muted);
   font-size: 0.78rem;
@@ -243,6 +269,44 @@ h3 { font-size: 1.1rem; margin: 0; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.scholar-link { margin: -12px 0 32px; font-weight: 600; }
+
+/* ---------- Research case study ---------- */
+.case-page main .container { max-width: 980px; }
+.case-back { display: inline-block; margin-bottom: 26px; font-size: 0.9rem; font-weight: 600; }
+.case-intro { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: end; gap: 36px; }
+.case-intro h1 { max-width: 690px; font-size: clamp(2.2rem, 5vw, 3.5rem); }
+.case-intro .lede { margin-bottom: 0; }
+.case-facts { margin: 0 0 7px; padding-left: 18px; border-left: 2px solid var(--accent); }
+.case-facts div + div { margin-top: 14px; }
+.case-facts dt { color: var(--muted); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.case-facts dd { margin: 2px 0 0; font-size: 0.9rem; line-height: 1.45; }
+.case-art { display: block; width: 100%; max-height: 450px; height: auto; margin: 34px 0 0; object-fit: contain; border-radius: 14px; }
+.case-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 12px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.case-nav a { font-size: 0.86rem; font-weight: 600; }
+.case-section { max-width: 760px; margin: 0 auto; }
+.case-section h2 { margin-top: 48px; }
+.case-section p { margin: 0 0 16px; }
+.case-questions { margin: 0; padding-left: 24px; }
+.case-questions li { margin-bottom: 10px; padding-left: 5px; }
+.case-questions li::marker { color: var(--accent); font-weight: 600; }
+.case-evidence { max-width: 900px; margin: 0 auto; }
+.case-evidence > p { max-width: 760px; }
+.case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
+.case-gallery figure { margin: 0; }
+.case-gallery-wide { grid-column: 1 / -1; }
+.case-gallery img { display: block; width: 100%; height: 220px; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+.case-gallery-wide img { height: 300px; }
+.case-gallery figcaption { margin-top: 8px; color: var(--muted); font-size: 0.87rem; line-height: 1.5; }
+.case-gallery figcaption strong { color: var(--text); }
+.case-finding { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-top: 1px solid var(--border); }
+.case-finding h3 { font-family: inherit; font-size: 1rem; line-height: 1.4; }
+.case-finding p { margin: 0; }
+.case-detail { margin: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.case-detail summary { padding: 15px 26px 15px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+.case-detail summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.case-detail > div { padding: 2px 0 12px; }
+.case-end-link { max-width: 760px; margin: 40px auto 0; font-weight: 600; }
 
 /* ---------- Resume ---------- */
 .toc {
@@ -335,15 +399,25 @@ footer.site {
 }
 
 @media (max-width: 800px) {
-  header.site .container { height: auto; padding-top: 10px; padding-bottom: 10px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  header.site .container { min-height: 60px; padding-top: 10px; padding-bottom: 10px; flex-direction: column; align-items: flex-start; gap: 6px; }
   nav a { padding: 4px 8px; font-size: 0.88rem; }
   .theme-toggle { padding: 4px 8px; }
   main { padding-top: 36px; }
 }
 
 @media (max-width: 600px) {
+  .doodle-banner { height: 180px; background-size: 100% auto; }
+  .doodle-banner + main { padding-top: 24px; }
   .intro-layout { grid-template-columns: 1fr; gap: 20px; }
   .profile-photo { grid-row: 1; width: 140px; height: 140px; }
+  .work-item { grid-template-columns: 1fr; gap: 18px; padding: 24px 0; }
+  .case-intro { grid-template-columns: 1fr; gap: 24px; }
+  .case-facts { margin-bottom: 0; }
+  .case-art { margin-top: 28px; }
+  .case-gallery { grid-template-columns: 1fr; }
+  .case-gallery-wide { grid-column: auto; }
+  .case-gallery img, .case-gallery-wide img { height: 190px; }
+  .case-finding { grid-template-columns: 1fr; gap: 6px; }
 }
 
 /* ---------- Collapsible resume sections ---------- */

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Performance Analysis Study · Isha Talegaonkar</title>
-  <meta name="description" content="An overview of Isha Talegaonkar's qualitative study of how developers practice performance analysis.">
+  <title>How Developers Practice Performance Analysis · Isha Talegaonkar</title>
+  <meta name="description" content="A case study of Isha Talegaonkar's qualitative research into developers' performance analysis workflows, tools, and barriers.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="theme.js?v=1"></script>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
-<body>
+<body class="case-page">
   <header class="site">
     <div class="container">
       <a class="brand" href="index.html">Isha Talegaonkar</a>
@@ -28,21 +28,117 @@
     </div>
   </header>
 
+  <div class="doodle-banner" role="img" aria-label="Black ink doodles of cats, books, plants, and creative tools"></div>
+
   <main>
     <div class="container">
-      <a href="publications.html#presentations">← Posters &amp; presentations</a>
-      <h1>A Deep Dive into the Practice of Performance Analysis</h1>
-      <p class="lede">An independent study at the University of Utah, 2023, with Connor Scully-Allison and Dr. Kate Isaacs.</p>
+      <a class="case-back" href="projects.html#performance-analysis">← Back to projects</a>
+      <div class="case-intro">
+        <div>
+          <span class="eyebrow">Human-centered computing · 2023</span>
+          <h1>How developers practice performance analysis</h1>
+          <p class="lede">A qualitative study of how developers find bottlenecks, choose tools, and learn to improve software performance.</p>
+        </div>
+        <dl class="case-facts">
+          <div><dt>My role</dt><dd>Study design and qualitative analysis</dd></div>
+          <div><dt>Collaborators</dt><dd>Connor Scully-Allison and Dr. Kate Isaacs</dd></div>
+          <div><dt>Setting</dt><dd>University of Utah · Independent study</dd></div>
+        </dl>
+      </div>
 
-      <section aria-labelledby="about-heading">
-        <h2 id="about-heading">About the study</h2>
-        <p>We explored how developers find performance problems, choose analysis tools, and learn to use them. Through focus group conversations and qualitative analysis, we looked for common patterns in the way people approach performance work.</p>
+      <img class="case-art" src="assets/hcc-theme-map.png" alt="Affinity map grouping themes from the performance analysis study" width="2048" height="1403">
+
+      <nav class="case-nav" aria-label="Study sections">
+        <a href="#context">Context</a>
+        <a href="#questions">Research questions</a>
+        <a href="#approach">Approach</a>
+        <a href="#analysis-artifacts">Analysis artifacts</a>
+        <a href="#findings">Findings</a>
+        <a href="#takeaways">Takeaways</a>
+      </nav>
+
+      <section class="case-section" id="context" aria-labelledby="context-heading">
+        <h2 id="context-heading">Why this study</h2>
+        <p>Performance analysis is the work of identifying slow or resource-intensive parts of software and deciding how to improve them. Developers have many profilers and measurement techniques, but there is comparatively little empirical guidance about how people choose among them in practice. We wanted to document the decisions behind the workflow, not only the tools used at the end.</p>
+        <p>I led the study design and analysis with Connor Scully-Allison and Dr. Kate Isaacs. The work was conducted as an IRB-approved independent study at the University of Utah.</p>
       </section>
 
-      <section aria-labelledby="findings-heading">
+      <section class="case-section" id="questions" aria-labelledby="questions-heading">
+        <h2 id="questions-heading">Research questions</h2>
+        <ol class="case-questions">
+          <li>What common patterns appear in developers' performance analysis workflows?</li>
+          <li>Where do commonly used tools help, and where do they fall short?</li>
+          <li>What influences a developer's choice of tool or technique?</li>
+        </ol>
+      </section>
+
+      <section class="case-section" id="approach" aria-labelledby="approach-heading">
+        <h2 id="approach-heading">How we studied it</h2>
+        <p>We began with a literature review and a pilot study, then conducted two small focus groups with people who had performance analysis experience. The discussion covered first steps, measurement, time spent, tool choice, barriers, learning, and the reasons people do or do not try new tools. We transcribed the conversations, coded the responses, and grouped recurring ideas into themes.</p>
+        <details class="case-detail">
+          <summary>Study design and analysis process</summary>
+          <div>
+            <p>The project ran from January through April 2023: framing the problem and questions, designing the protocol and obtaining IRB approval, running a pilot and two focus groups, then coding and synthesizing the material. Recruitment drew on personal contacts and University of Utah students with relevant experience. Focus groups were chosen to let participants compare workflows and build on one another's examples.</p>
+            <p>Our semi-structured prompts asked participants to walk through a recent analysis, explain how they measured performance, estimate time spent, describe their biggest obstacles, name the tools they used, and discuss how they learned those tools. We organized the coded responses around workflow, time, barriers, learning, and tools, then compared examples across groups.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="case-evidence" id="analysis-artifacts" aria-labelledby="analysis-artifacts-heading">
+        <h2 id="analysis-artifacts-heading">From conversations to themes</h2>
+        <p>These are working artifacts from the qualitative analysis. The boards preserve the path from participant observations to the final themes; open any image to inspect it at full size.</p>
+        <div class="case-gallery">
+          <figure class="case-gallery-wide">
+            <a href="assets/hcc-coding-board.png" target="_blank" rel="noopener noreferrer"><img src="assets/hcc-coding-board.png" alt="Coding board comparing anonymized observations across the pilot study and two focus groups" width="2048" height="1424" loading="lazy"></a>
+            <figcaption><strong>Initial coding.</strong> Observations from the pilot and focus groups were organized by workflow, time, barriers, learning, and tools. <a href="assets/hcc-coding-board.png" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption>
+          </figure>
+          <figure>
+            <a href="assets/hcc-affinity-map.png" target="_blank" rel="noopener noreferrer"><img src="assets/hcc-affinity-map.png" alt="Affinity map grouping coded observations into recurring patterns" width="2048" height="1212" loading="lazy"></a>
+            <figcaption><strong>Affinity grouping.</strong> Related observations were clustered to compare patterns across groups. <a href="assets/hcc-affinity-map.png" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption>
+          </figure>
+          <figure>
+            <a href="assets/hcc-theme-map.png" target="_blank" rel="noopener noreferrer"><img src="assets/hcc-theme-map.png" alt="Final theme map for workflow, time, barriers, education, and tools" width="2048" height="1403" loading="lazy"></a>
+            <figcaption><strong>Theme map.</strong> The synthesis was organized into five themes used in the findings below. <a href="assets/hcc-theme-map.png" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" id="findings" aria-labelledby="findings-heading">
         <h2 id="findings-heading">What we found</h2>
-        <p>There is no single workflow or tool that fits every performance problem. Developers adapt their approach to the system they are studying, while large profiler outputs, limited tool access, and uneven documentation can make the work harder. The study points toward clearer guidance and more accessible tools.</p>
+        <div class="case-finding">
+          <h3>Workflows start in different places</h3>
+          <p>Participants described three broad moves: measuring execution time, locating expensive sections of a program, and visualizing performance data. Some began with benchmarks; others inspected code or used a profiler to find hotspots. The next step depended on the application and the evidence available.</p>
+        </div>
+        <div class="case-finding">
+          <h3>Time depends on context</h3>
+          <p>There was no fixed share of a project devoted to analysis. Familiarity with the code, the performance target, the hardware, and the difficulty of the eventual fix all changed how long the work took.</p>
+        </div>
+        <div class="case-finding">
+          <h3>Tool choice is highly specific</h3>
+          <p>Developers used combinations of manual timing, debuggers, spreadsheets, profilers, and hardware-specific tools. A tool that works well for one backend or workload may not cover another, so some participants assembled their own measurements across machines or datasets.</p>
+        </div>
+        <div class="case-finding">
+          <h3>Reading the output can be harder than collecting it</h3>
+          <p>Large profiler outputs, unclear starting points, compatibility issues, tool overhead, and limited access to proprietary tools were recurring barriers. Participants also described a steep knowledge curve for turning metrics into a useful diagnosis.</p>
+        </div>
+        <div class="case-finding">
+          <h3>Learning is hands-on</h3>
+          <p>Participants learned through classes, project work, documentation, papers, tutorials, collaborators, and examples. Walkthroughs tied to a real problem were especially valuable. Established tools remained attractive because learning a replacement takes time.</p>
+        </div>
       </section>
+
+      <section class="case-section" id="takeaways" aria-labelledby="takeaways-heading">
+        <h2 id="takeaways-heading">Design implications</h2>
+        <p>The study suggests a need for clearer guidance that connects a performance problem to a first measurement, a useful visualization, and an appropriate tool. Better summaries of profiler output, examples across hardware backends, and accessible open-source options could make analysis easier to learn and apply.</p>
+        <details class="case-detail">
+          <summary>Limitations and next steps</summary>
+          <div>
+            <p>This was a small exploratory study, so its themes describe experiences in the groups rather than the prevalence of a behavior across all developers. Recruitment through nearby networks also shaped whose experiences we heard.</p>
+            <p>Future work would interview more experienced researchers, refine questions for each stage of the workflow, and ask which specific features or processes make analysis easier. The team's reflection also identified parallel recruitment as a way to improve the pace of a later study.</p>
+          </div>
+        </details>
+      </section>
+      <p class="case-end-link"><a href="publications.html#presentations">See the presentation entry →</a></p>
     </div>
   </main>
 

@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="theme.js?v=1"></script>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
-<body>
+<body class="work-page">
   <header class="site">
     <div class="container">
       <a class="brand" href="index.html">Isha Talegaonkar</a>
@@ -28,25 +28,33 @@
     </div>
   </header>
 
+  <div class="doodle-banner" role="img" aria-label="Black ink doodles of cats, books, plants, and creative tools"></div>
+
   <main>
     <div class="container">
       <h1>Publications</h1>
       <p class="lede">Research on crisis communication, human-computer interaction, and scientific visualization.</p>
+      <p class="scholar-link"><a href="https://scholar.google.com/citations?user=pgJg3EgAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">View my Google Scholar profile ↗</a></p>
 
       <section aria-labelledby="papers-heading">
         <h2 id="papers-heading">Papers</h2>
         <ol class="publication-list">
-          <li class="card publication">
-            <span class="publication-meta">ISCRAM · 2023</span>
-            <h3>Factors Affecting Public’s Engagement with Tweets by Authoritative Sources During Crisis</h3>
-            <p>S. Nurollahian, <strong>I. Talegaonkar</strong>, A. Z. Bell, M. Kogan. Proceedings of the 20th International Conference on Information Systems for Crisis Response and Management.</p>
-            <a href="https://idl.iscram.org/files/nurollahian/2023/2540_Nurollahian_etal2023.pdf" target="_blank" rel="noopener noreferrer">Read paper (PDF) ↗</a>
+          <li class="publication work-item text-only">
+            <div class="work-copy">
+              <span class="publication-meta">ISCRAM · 2023</span>
+              <h3>Factors Affecting Public’s Engagement with Tweets by Authoritative Sources During Crisis</h3>
+              <p>S. Nurollahian, <strong>I. Talegaonkar</strong>, A. Z. Bell, M. Kogan. Proceedings of the 20th International Conference on Information Systems for Crisis Response and Management.</p>
+              <a href="https://idl.iscram.org/files/nurollahian/2023/2540_Nurollahian_etal2023.pdf" target="_blank" rel="noopener noreferrer">Read paper (PDF) ↗</a>
+            </div>
           </li>
-          <li class="card publication">
-            <span class="publication-meta">ICCIP · 2019</span>
-            <h3>Real Time Facial Expression Recognition using Deep Learning</h3>
-            <p><strong>I. Talegaonkar</strong>, K. Joshi, S. Valunj, R. Kohok, A. Kulkarni. Proceedings of the International Conference on Communication and Information Processing; available on SSRN.</p>
-            <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3421486" target="_blank" rel="noopener noreferrer">Read paper on SSRN ↗</a>
+          <li class="publication work-item">
+            <img class="work-thumb" src="assets/fer.png" alt="Facial expression recognition diagram showing machine learning, deep learning, and expression examples" width="774" height="496" loading="lazy">
+            <div class="work-copy">
+              <span class="publication-meta">ICCIP · 2019</span>
+              <h3>Real Time Facial Expression Recognition using Deep Learning</h3>
+              <p><strong>I. Talegaonkar</strong>, K. Joshi, S. Valunj, R. Kohok, A. Kulkarni. Proceedings of the International Conference on Communication and Information Processing; available on SSRN.</p>
+              <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3421486" target="_blank" rel="noopener noreferrer">Read paper on SSRN ↗</a>
+            </div>
           </li>
         </ol>
       </section>
@@ -54,26 +62,34 @@
       <section id="presentations" aria-labelledby="presentations-heading">
         <h2 id="presentations-heading">Posters &amp; presentations</h2>
         <ul class="publication-list">
-          <li class="card publication">
-            <span class="publication-meta">Poster · University of Utah · 2023</span>
-            <h3>MOVIZ: Scientific Model Visualization</h3>
-            <p><strong>I. Talegaonkar</strong>, K. Isaacs, C. Morrison.</p>
-            <div class="project-links">
-              <a href="assets/moviz-poster.pdf" target="_blank" rel="noopener noreferrer">View poster (PDF) ↗</a>
-              <a href="https://ml4ai.github.io/moviz-client/" target="_blank" rel="noopener noreferrer">Explore MOVIZ site ↗</a>
+          <li class="publication work-item text-only">
+            <div class="work-copy">
+              <span class="publication-meta">Workshop · Grace Hopper Celebration · 2025</span>
+              <h3>Getting Started with GraphQL: Build Smarter APIs</h3>
+              <p>Led a beginner-friendly workshop teaching attendees to define a schema, write resolvers, and build queries and mutations for a sample book API with JavaScript and Apollo Server.</p>
+              <div class="project-links"><a href="https://isha-talegaonkar.github.io/graphql-workshop/" target="_blank" rel="noopener noreferrer">Try the live demo ↗</a><a href="https://github.com/isha-talegaonkar/graphql-workshop" target="_blank" rel="noopener noreferrer">Workshop repository ↗</a></div>
             </div>
           </li>
-          <li class="card publication">
-            <span class="publication-meta">Independent study presentation · University of Utah · 2023</span>
-            <h3>A Deep Dive into the Practice of Performance Analysis</h3>
-            <p><strong>I. Talegaonkar</strong>, C. Scully-Allison, K. Isaacs.</p>
-            <a href="performance-analysis.html">Read the study overview →</a>
+          <li class="publication work-item">
+            <img class="work-thumb" src="assets/moviz-screenshot.png" alt="MOVIZ function network visualization showing modules, functions, and connected graph nodes" width="864" height="460" loading="lazy">
+            <div class="work-copy">
+              <span class="publication-meta">Poster · University of Utah · 2023</span>
+              <h3>MOVIZ: Scientific Model Visualization</h3>
+              <p><strong>I. Talegaonkar</strong>, K. Isaacs, C. Morrison.</p>
+              <div class="project-links">
+                <a href="assets/moviz-poster.pdf" target="_blank" rel="noopener noreferrer">View poster (PDF) ↗</a>
+                <a href="https://ml4ai.github.io/moviz-client/" target="_blank" rel="noopener noreferrer">Explore MOVIZ site ↗</a>
+              </div>
+            </div>
           </li>
-          <li class="card publication">
-            <span class="publication-meta">Workshop · Grace Hopper Celebration · 2025</span>
-            <h3>Getting Started with GraphQL: Build Smarter APIs</h3>
-            <p>Led a beginner-friendly workshop teaching attendees to define a schema, write resolvers, and build queries and mutations for a sample book API with JavaScript and Apollo Server.</p>
-            <div class="project-links"><a href="https://isha-talegaonkar.github.io/graphql-workshop/" target="_blank" rel="noopener noreferrer">Try the live demo ↗</a><a href="https://github.com/isha-talegaonkar/graphql-workshop" target="_blank" rel="noopener noreferrer">Workshop repository ↗</a></div>
+          <li class="publication work-item">
+            <img class="work-thumb" src="assets/hcc-theme-map.png" alt="Affinity map grouping themes from the performance analysis study" width="2048" height="1403" loading="lazy">
+            <div class="work-copy">
+              <span class="publication-meta">Independent study presentation · University of Utah · 2023</span>
+              <h3>A Deep Dive into the Practice of Performance Analysis</h3>
+              <p><strong>I. Talegaonkar</strong>, C. Scully-Allison, K. Isaacs.</p>
+              <a href="performance-analysis.html">Explore the full study →</a>
+            </div>
           </li>
         </ul>
       </section>

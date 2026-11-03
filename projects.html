@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="theme.js?v=1"></script>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
-<body>
+<body class="work-page">
   <header class="site">
     <div class="container">
       <a class="brand" href="index.html">Isha Talegaonkar</a>
@@ -28,58 +28,76 @@
     </div>
   </header>
 
+  <div class="doodle-banner" role="img" aria-label="Black ink doodles of cats, books, plants, and creative tools"></div>
+
   <main>
     <div class="container">
       <h1>Projects</h1>
       <p class="lede">Web projects and research tools spanning visualization, crisis communication, and machine learning.</p>
 
       <div class="project-list">
-        <article class="card project" id="cozy-house">
-          <div class="project-head"><h2>Cozy House</h2><span class="date">2026</span></div>
-          <p>A slow-living 3D simulation of June, Theo, and their cats as they cook, read, paint, and nap around a cozy home.</p>
-          <div class="project-links">
-            <a href="https://isha-talegaonkar.github.io/cozy-house/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
-            <a href="https://github.com/isha-talegaonkar/cozy-house" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
+        <article class="project work-item" id="cozy-house">
+          <img class="work-thumb" src="assets/cozy-house.png" alt="Cozy House 3D scene with two people, cats, and a warmly furnished interior" width="1512" height="1198" loading="lazy">
+          <div class="work-copy">
+            <div class="project-head"><h2>Cozy House</h2><span class="date">2026</span></div>
+            <p>A slow-living 3D simulation of June, Theo, and their cats as they cook, read, paint, and nap around a cozy home.</p>
+            <div class="project-links">
+              <a href="https://isha-talegaonkar.github.io/cozy-house/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              <a href="https://github.com/isha-talegaonkar/cozy-house" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="card project" id="when-labels-matter">
-          <div class="project-head"><h2>When Labels Matter: Research Prototype</h2><span class="date">2026</span></div>
-          <p>A visual evidence explorer comparing human annotations and two vision-language models on questions about food and medication packaging. It highlights how image quality and uncertainty affect what the evidence can support.</p>
-          <div class="project-links">
-            <a href="https://isha-talegaonkar.github.io/when-labels-matter-site/#story" target="_blank" rel="noopener noreferrer">Explore the live site ↗</a>
-            <a href="https://github.com/isha-talegaonkar/when-labels-matter-site" target="_blank" rel="noopener noreferrer">GitHub source ↗</a>
+        <article class="project work-item text-only" id="what-the-ai-saw">
+          <div class="work-copy">
+            <div class="project-head"><h2>What the AI Saw</h2><span class="date">2026</span></div>
+            <p>A visual evidence explorer comparing human annotations and two vision-language models on questions about food and medication packaging. It highlights how image quality and uncertainty affect what the evidence can support.</p>
+            <div class="project-links">
+              <a href="https://isha-talegaonkar.github.io/what-the-ai-saw-site/" target="_blank" rel="noopener noreferrer">Explore the live site ↗</a>
+              <a href="https://github.com/isha-talegaonkar/what-the-ai-saw-site" target="_blank" rel="noopener noreferrer">GitHub source ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="card project" id="moviz">
-          <div class="project-head"><h2>MOVIZ: Scientific Model Visualization</h2><span class="date">2022–2023</span></div>
-          <p>Built an interactive visualization tool for GroMEt function networks extracted from scientific model code. It turns model graphs into readable diagrams, replacing hand-drawn visualizations with automatic graph construction and layout.</p>
-          <div class="project-links">
-            <a href="https://ml4ai.github.io/moviz-client/" target="_blank" rel="noopener noreferrer">Explore MOVIZ ↗</a>
-            <a href="assets/moviz-poster.pdf" target="_blank" rel="noopener noreferrer">View poster (PDF) ↗</a>
+        <article class="project work-item" id="performance-analysis">
+          <img class="work-thumb" src="assets/hcc-theme-map.png" alt="Affinity map grouping themes from the performance analysis study" width="2048" height="1403" loading="lazy">
+          <div class="work-copy">
+            <div class="project-head"><h2>How Developers Practice Performance Analysis</h2><span class="date">2023</span></div>
+            <p>Led the design and analysis of an IRB-approved qualitative study on how developers find performance problems and choose analysis tools. Used focus groups and inductive thematic analysis to identify common barriers and opportunities for better documentation and open source tools.</p>
+            <div class="project-links"><a href="performance-analysis.html">Explore the full study →</a></div>
           </div>
         </article>
 
-        <article class="card project" id="crisis-engagement">
-          <div class="project-head"><h2>Public Engagement During Crises</h2><span class="date">2022</span></div>
-          <p>Studied Twitter posts by authoritative sources during the 2017 Atlantic hurricane season. Built regression models to examine how metadata and language features relate to retweets, replies, and favorites.</p>
-          <div class="project-links">
-            <a href="https://idl.iscram.org/files/nurollahian/2023/2540_Nurollahian_etal2023.pdf" target="_blank" rel="noopener noreferrer">Read the ISCRAM paper ↗</a>
-            <a href="https://github.com/isha-talegaonkar/hurricane-dataset" target="_blank" rel="noopener noreferrer">View the hurricane dataset on GitHub ↗</a>
+        <article class="project work-item" id="moviz">
+          <img class="work-thumb" src="assets/moviz-screenshot.png" alt="MOVIZ function network visualization showing modules, functions, and connected graph nodes" width="864" height="460" loading="lazy">
+          <div class="work-copy">
+            <div class="project-head"><h2>MOVIZ: Scientific Model Visualization</h2><span class="date">2022–2023</span></div>
+            <p>Built an interactive visualization tool for GroMEt function networks extracted from scientific model code. It turns model graphs into readable diagrams, replacing hand-drawn visualizations with automatic graph construction and layout.</p>
+            <div class="project-links">
+              <a href="https://ml4ai.github.io/moviz-client/" target="_blank" rel="noopener noreferrer">Explore MOVIZ ↗</a>
+              <a href="assets/moviz-poster.pdf" target="_blank" rel="noopener noreferrer">View poster (PDF) ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="card project" id="performance-analysis">
-          <div class="project-head"><h2>How Developers Practice Performance Analysis</h2><span class="date">2023</span></div>
-          <p>Led the design and analysis of an IRB-approved qualitative study on how developers find performance problems and choose analysis tools. Used focus groups and inductive thematic analysis to identify common barriers and opportunities for better documentation and open source tools.</p>
-          <div class="project-links"><a href="performance-analysis.html">Read the study overview →</a></div>
+        <article class="project work-item text-only" id="crisis-engagement">
+          <div class="work-copy">
+            <div class="project-head"><h2>Public Engagement During Crises</h2><span class="date">2022</span></div>
+            <p>Studied Twitter posts by authoritative sources during the 2017 Atlantic hurricane season. Built regression models to examine how metadata and language features relate to retweets, replies, and favorites.</p>
+            <div class="project-links">
+              <a href="https://idl.iscram.org/files/nurollahian/2023/2540_Nurollahian_etal2023.pdf" target="_blank" rel="noopener noreferrer">Read the ISCRAM paper ↗</a>
+              <a href="https://github.com/isha-talegaonkar/hurricane-dataset" target="_blank" rel="noopener noreferrer">View the hurricane dataset on GitHub ↗</a>
+            </div>
+          </div>
         </article>
 
-        <article class="card project" id="facial-expression-recognition">
-          <div class="project-head"><h2>Real-Time Facial Expression Recognition</h2><span class="date">2018–2019</span></div>
-          <p>Built a convolutional neural network system to classify facial expressions into seven categories in real time. Designed the preprocessing pipeline and model architecture.</p>
-          <div class="project-links"><a href="https://isha-talegaonkar.github.io/facial-expression-recognition/" target="_blank" rel="noopener noreferrer">Try the live demo ↗</a><a href="https://github.com/isha-talegaonkar/facial-expression-recognition" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3421486" target="_blank" rel="noopener noreferrer">Read the paper ↗</a></div>
+        <article class="project work-item" id="facial-expression-recognition">
+          <img class="work-thumb" src="assets/fer.png" alt="Facial expression recognition diagram showing machine learning, deep learning, and expression examples" width="774" height="496" loading="lazy">
+          <div class="work-copy">
+            <div class="project-head"><h2>Real-Time Facial Expression Recognition</h2><span class="date">2018–2019</span></div>
+            <p>Built a convolutional neural network system to classify facial expressions into seven categories in real time. Designed the preprocessing pipeline and model architecture.</p>
+            <div class="project-links"><a href="https://isha-talegaonkar.github.io/facial-expression-recognition/" target="_blank" rel="noopener noreferrer">Try the live demo ↗</a><a href="https://github.com/isha-talegaonkar/facial-expression-recognition" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3421486" target="_blank" rel="noopener noreferrer">Read the paper ↗</a></div>
+          </div>
         </article>
       </div>
     </div>
