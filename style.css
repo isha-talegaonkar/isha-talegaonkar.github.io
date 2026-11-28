@@ -139,16 +139,17 @@ h3 { font-size: 1.1rem; margin: 0; }
 .doodle-banner + main { padding-top: 32px; }
 .home-page .doodle-banner + main { padding-top: 0; }
 :root[data-theme="dark"] .doodle-banner { filter: invert(1); }
-.home-container > p:not(.resume-link),
-.home-container > .intro-layout { max-width: 840px; }
+.home-container > p:not(.resume-link) { max-width: 840px; }
+.home-container > .intro-layout { max-width: none; }
 .home-intro { margin: 0; color: var(--text); }
 .intro-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px;
-  align-items: center;
-  gap: 32px;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: 48px;
   margin-top: 32px;
 }
+.profile-sidebar { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .profile-photo {
   display: block;
   width: 190px;
@@ -193,7 +194,9 @@ h3 { font-size: 1.1rem; margin: 0; }
 .btn.primary:hover { opacity: 0.9; color: var(--bg); }
 
 .resume-link { margin: 8px 0 0; }
-.social-section h2 { margin-top: 36px; }
+.profile-sidebar .social-section h2 { margin: 0 0 10px; padding: 0; border: 0; font-size: 1.1rem; }
+.profile-sidebar .links { display: grid; gap: 8px; margin: 0; }
+.profile-sidebar .links .btn { width: 100%; }
 .social-icon { width: 18px; height: 18px; flex: none; }
 
 .grid {
@@ -408,8 +411,9 @@ footer.site {
 @media (max-width: 600px) {
   .doodle-banner { height: 180px; background-size: 100% auto; }
   .doodle-banner + main { padding-top: 24px; }
-  .intro-layout { grid-template-columns: 1fr; gap: 20px; }
-  .profile-photo { grid-row: 1; width: 140px; height: 140px; }
+  .intro-layout { grid-template-columns: 1fr; gap: 28px; }
+  .profile-sidebar { max-width: 230px; }
+  .profile-photo { width: 140px; height: 140px; }
   .work-item { grid-template-columns: 1fr; gap: 18px; padding: 24px 0; }
   .case-intro { grid-template-columns: 1fr; gap: 24px; }
   .case-facts { margin-bottom: 0; }
