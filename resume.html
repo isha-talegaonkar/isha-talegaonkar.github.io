@@ -4,27 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resume · Isha Talegaonkar</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="theme.js?v=1"></script>
-  <link rel="stylesheet" href="style.css?v=16">
+  <script src="theme.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=21">
   <script data-goatcounter="https://isha-talegaonkar.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site">
     <div class="container">
       <a class="brand" href="index.html">Isha Talegaonkar</a>
-      <nav>
+      <nav aria-label="Main navigation">
         <ul>
           <li><a href="index.html">About</a></li>
-          <li><a class="active" href="resume.html">Resume</a></li>
+          <li><a class="active" aria-current="page" href="resume.html">Resume</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="publications.html">Publications</a></li>
           <li><a href="blog.html">Blog</a></li>
-          <li><a href="books.html">Books</a></li>
-          <li><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾ Dark mode</button></li>
+          <li><button class="theme-toggle" type="button"><span aria-hidden="true">☾</span> Dark mode</button></li>
         </ul>
       </nav>
     </div>
@@ -32,7 +33,7 @@
 
   <div class="doodle-banner" role="img" aria-label="Black ink doodles of cats, books, plants, and creative tools"></div>
 
-  <main>
+  <main id="main">
     <div class="container">
       <h1>Resume</h1>
       <p class="lede">Software engineer across search, distributed systems, and AI tooling.</p>
@@ -93,7 +94,7 @@
             <span>Salt Lake City, UT</span>
           </div>
           <ul>
-            <li>Developed and implemented the <a href="https://ml4ai.github.io/moviz-client/" target="_blank" rel="noopener">Moviz tool</a> for visualizing computation graphs in scientific model codebases using Python and Flask.</li>
+            <li>Developed and implemented the <a href="https://ml4ai.github.io/moviz-client/" target="_blank" rel="noopener">Moviz tool<span class="visually-hidden"> (opens in a new tab)</span></a> for visualizing computation graphs in scientific model codebases using Python and Flask.</li>
             <li>Automated graph construction workflows to improve scalability and reduce manual overhead for scientific model analysis.</li>
             <li>Transitioned visualizations from manual creation using OmniGraffle to automatic rendering.</li>
           </ul>
@@ -109,7 +110,7 @@
             <span>Bentonville, AR</span>
           </div>
           <ul>
-            <li>Designed and developed efficient algorithms to validate and visualize <a href="https://medium.com/walmartglobaltech/schema-governance-approaches-for-graphql-68eaf32a48c0" target="_blank" rel="noopener">GraphQL schemas</a>.</li>
+            <li>Designed and developed efficient algorithms to validate and visualize <a href="https://medium.com/walmartglobaltech/schema-governance-approaches-for-graphql-68eaf32a48c0" target="_blank" rel="noopener">GraphQL schemas<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
             <li>Reduced the response rate from <strong>564.66 ms to 63.39 ms</strong> by detecting complex schemas prior to build.</li>
           </ul>
         </div>
@@ -248,7 +249,7 @@
             <span class="date">2026</span>
           </div>
           <ul>
-            <li>A web project with a <a href="https://isha-talegaonkar.github.io/cozy-house/" target="_blank" rel="noopener noreferrer">live demo</a> and <a href="https://github.com/isha-talegaonkar/cozy-house" target="_blank" rel="noopener noreferrer">source code</a>.</li>
+            <li>A web project with a <a href="https://isha-talegaonkar.github.io/cozy-house/" target="_blank" rel="noopener noreferrer">live demo<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="https://github.com/isha-talegaonkar/cozy-house" target="_blank" rel="noopener noreferrer">source code<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
           </ul>
         </div>
 
@@ -260,7 +261,7 @@
           <div class="meta role">Machine Learning, Python, Pandas, NumPy</div>
           <ul>
             <li>Analyzed Twitter data collected during the 2017 Atlantic Hurricane season to develop a Linear Regression model that identified the features contributing most to tweet engagement.</li>
-            <li>This research was published in <a href="https://idl.iscram.org/files/nurollahian/2023/2540_Nurollahian_etal2023.pdf" target="_blank" rel="noopener">ISCRAM 2023</a>.</li>
+            <li>This research was published in <a href="https://idl.iscram.org/files/nurollahian/2023/2540_Nurollahian_etal2023.pdf" target="_blank" rel="noopener">ISCRAM 2023<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
           </ul>
         </div>
 
@@ -271,7 +272,7 @@
           </div>
           <div class="meta role">Python, Image Processing, Deep Learning</div>
           <ul>
-            <li>Developed a real-time Facial Expression Recognition system using Convolutional Neural Networks. Research published in <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3421486" target="_blank" rel="noopener">Elsevier SSRN</a>.</li>
+            <li>Developed a real-time Facial Expression Recognition system using Convolutional Neural Networks. Research published in <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3421486" target="_blank" rel="noopener">Elsevier SSRN<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
             <li>Implemented preprocessing techniques and CNN architecture to accurately classify human expressions into seven categories.</li>
           </ul>
         </div>

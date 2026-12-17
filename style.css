@@ -255,7 +255,7 @@ h3 { font-size: 1.1rem; margin: 0; }
   gap: 4px 16px;
   margin-bottom: 8px;
 }
-.project h2 {
+.project h3 {
   margin: 0;
   padding: 0;
   border: 0;
@@ -388,8 +388,8 @@ section { scroll-margin-top: 80px; }
   transition: border-color 0.15s, transform 0.15s;
 }
 .post:hover { border-color: var(--accent); transform: translateY(-1px); text-decoration: none; }
-.post h3 { margin: 4px 0 6px; }
-.post:hover h3 { color: var(--accent); }
+.post h2, .post h3 { margin: 4px 0 6px; padding: 0; border: 0; font-size: 1.1rem; }
+.post:hover h2, .post:hover h3 { color: var(--accent); }
 .post p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .post-meta { font-size: 0.82rem; color: var(--muted); }
 
@@ -456,3 +456,54 @@ details.section:not([open]) > summary::after { transform: rotate(-45deg); }
 details.section > summary:hover h2 { color: var(--accent); }
 details.section > summary:hover::after { border-color: var(--accent); }
 details.section > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- Accessibility helpers ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+main:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .post, details.section > summary::after { transition: none; }
+  .post:hover { transform: none; }
+}
+h2 + .project-list > .work-item:first-child,
+.section-intro + .project-list > .work-item:first-child { border-top: 0; padding-top: 6px; }
+h2.plain-heading { margin-bottom: 4px; padding-bottom: 0; border-bottom: 0; }
+.section-intro { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+
+/* Links inside running text are underlined so they don't rely on color alone */
+main :is(p, figcaption, dd, li) a:not(.btn):not(.post) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+main .project-links a, main .publication > .work-copy > a { text-decoration: none; }
+main .project-links a:hover, main .publication > .work-copy > a:hover { text-decoration: underline; }
+
+/* Footer lines up with each page's content width */
+.home-page footer.site .container { max-width: 1100px; }
+.case-page footer.site .container { max-width: 980px; }

@@ -14,9 +14,9 @@
     document.documentElement.dataset.theme = theme;
     document.querySelectorAll(".theme-toggle").forEach((button) => {
       const dark = theme === "dark";
-      button.textContent = dark ? "☀ Light mode" : "☾ Dark mode";
-      button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-      button.setAttribute("aria-pressed", String(dark));
+      button.innerHTML = dark
+        ? '<span aria-hidden="true">☀</span> Light mode'
+        : '<span aria-hidden="true">☾</span> Dark mode';
     });
   }
 

@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Reading Library · Isha Talegaonkar</title>
+  <meta name="description" content="An illustrated bookshelf of books I have read." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="theme.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=20">
+  <script data-goatcounter="https://isha-talegaonkar.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <style>
+    :root {
+      --lib-paper: #f8f1dc;
+      --lib-ink: #2d3a33;
+      --lib-muted: #8a7f5c;
+      --lib-accent: #c0612f;
+      --lib-tag: #fffaf0;
+      --lib-card: #fdf8ea;
+      --lib-hover: rgba(255, 255, 255, .75);
+      --lib-link: #2e6e6f;
+      --lib-button: #ece2c4;
+      --shelf: #c99a3d;
+      --shelf-h: clamp(104px, 14.5vw, 168px);
+    }
+    main.library-main { padding: 18px 0; }
+    .library-main .container { max-width: 1080px; }
+
+    .paper {
+      position: relative;
+      padding: clamp(18px, 2.6vw, 30px) clamp(16px, 4.5vw, 56px) clamp(14px, 2vw, 22px);
+      border-radius: clamp(18px, 2.4vw, 28px);
+      background: var(--lib-paper);
+      color: var(--lib-ink);
+      box-shadow: 0 10px 30px rgba(110, 90, 50, .10);
+      isolation: isolate;
+    }
+    /* soft paper grain */
+    .paper::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      content: "";
+      pointer-events: none;
+    }
+
+    .heading { margin: 0 0 clamp(18px, 2.4vw, 28px); text-align: center; }
+    .heading h1 { margin: 0; font: 500 clamp(1.6rem, 3.4vw, 2.4rem)/1.1 Fraunces, Georgia, serif; letter-spacing: -.01em; }
+    .heading h1 em { color: var(--lib-accent); }
+    .heading p { margin: 8px 0 0; color: var(--lib-muted); font-size: clamp(.82rem, 1.4vw, .95rem); }
+
+    .shelves { position: relative; display: grid; gap: clamp(14px, 2vw, 22px); }
+    .shelf { position: relative; padding-bottom: 10px; }
+    .shelf-items {
+      display: flex;
+      height: var(--shelf-h);
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3px;
+      padding: 0 .5%;
+    }
+    .shelf-line { position: absolute; right: 0; bottom: 0; left: 0; width: 100%; height: 12px; overflow: visible; }
+    .shelf-line path { fill: none; stroke: var(--shelf); stroke-width: 4; stroke-linecap: round; }
+
+    .filler { flex: none; transform-origin: 50% 100%; transform: rotate(var(--tilt, 0deg)); pointer-events: none; }
+    .filler svg { display: block; overflow: visible; }
+
+    .book {
+      position: relative;
+      flex: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      transform-origin: 50% 100%;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 180ms cubic-bezier(.3, 1.4, .5, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .book svg { display: block; overflow: visible; }
+    .book:hover, .book:focus-visible { z-index: 5; transform: translateY(-10px) rotate(calc(var(--tilt, 0deg) - 2deg)); outline: none; }
+    .book:focus-visible svg .body { stroke: var(--lib-ink); stroke-width: 2.5; }
+
+    .tag {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      z-index: 10;
+      width: max-content;
+      max-width: 200px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--lib-tag);
+      box-shadow: 0 6px 16px rgba(80, 60, 30, .18);
+      color: var(--lib-ink);
+      font-size: 12.5px;
+      line-height: 1.3;
+      text-align: left;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 4px) rotate(calc(-1 * var(--tilt, 0deg)));
+      transition: opacity 140ms ease, transform 140ms ease;
+    }
+    .tag strong { display: block; font: 600 13.5px/1.25 Fraunces, Georgia, serif; }
+    .tag span { color: var(--lib-muted); }
+    .book:hover .tag, .book:focus-visible .tag { opacity: 1; transform: translate(-50%, 0) rotate(calc(-1 * var(--tilt, 0deg))); }
+
+    .plant { flex: none; align-self: flex-end; pointer-events: none; }
+    .plant svg { display: block; overflow: visible; }
+
+    .heading .hint { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+    .library-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(220px, 25%, 290px);
+      gap: clamp(18px, 3vw, 36px);
+      align-items: stretch;
+    }
+
+    /* Reading log: a lined index card beside the shelf */
+    .reading-log {
+      display: flex;
+      min-height: 0;
+      flex-direction: column;
+      contain: size; /* the shelf decides the row height; the log scrolls inside it */
+      padding: 16px 0 6px;
+      border-radius: 14px;
+      background:
+        linear-gradient(90deg, transparent 30px, rgba(200, 77, 71, .28) 30px 31.5px, transparent 31.5px),
+        var(--lib-card);
+      box-shadow: 0 6px 18px rgba(110, 90, 50, .12);
+    }
+    .reading-log h2 {
+      margin: 0;
+      padding: 0 16px 10px 44px;
+      border: 0;
+      font: 600 1.1rem/1.2 Fraunces, Georgia, serif;
+    }
+    .log-scroll { min-height: 0; flex: 1; overflow-y: auto; padding: 0 6px 6px 0; scrollbar-width: thin; }
+    .log-year {
+      margin: 6px 0 2px;
+      padding-left: 44px;
+      color: var(--lib-muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .log-list { margin: 0; padding: 0; list-style: none; }
+    .log-item {
+      display: grid;
+      width: 100%;
+      grid-template-columns: 22px 34px 1fr;
+      align-items: center;
+      gap: 0 10px;
+      padding: 7px 10px 7px 4px;
+      border: 0;
+      border-bottom: 1px solid rgba(46, 110, 111, .14);
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+    .log-item:hover, .log-item:focus-visible, .log-item.is-active { background: var(--lib-hover); outline: none; }
+    .log-item:focus-visible { box-shadow: inset 0 0 0 2px var(--lib-ink); }
+    .log-num { color: rgba(200, 77, 71, .7); font: 500 12px/1 Fraunces, Georgia, serif; text-align: right; }
+    .log-thumb {
+      position: relative;
+      width: 34px;
+      height: 50px;
+      overflow: hidden;
+      border-radius: 2px 4px 4px 2px;
+      background: var(--spine);
+      box-shadow: inset 3px 0 0 rgba(0, 0, 0, .12), 0 2px 5px rgba(70, 50, 20, .2);
+    }
+    .log-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: fade-in 260ms ease; }
+    .log-text { min-width: 0; }
+    .log-title { display: block; overflow: hidden; font: 600 14px/1.25 Fraunces, Georgia, serif; text-overflow: ellipsis; }
+    .log-author { display: block; margin-top: 1px; color: var(--lib-muted); font-size: 12px; line-height: 1.3; }
+
+    @media (max-width: 760px) {
+      .library-layout { grid-template-columns: minmax(0, 1fr); }
+      .reading-log { contain: none; }
+      .log-scroll { overflow: visible; }
+    }
+
+    .status { padding: 40px 0; color: var(--lib-muted); text-align: center; }
+
+    /* Book card */
+    dialog.book-card {
+      width: min(92vw, 500px);
+      padding: 0;
+      border: 0;
+      border-radius: 22px;
+      background: var(--lib-paper);
+      color: var(--lib-ink);
+      box-shadow: 0 24px 60px rgba(50, 40, 20, .28);
+    }
+    dialog.book-card::backdrop { background: rgba(60, 52, 32, .4); backdrop-filter: blur(3px); }
+    dialog.book-card[open] { animation: pop 220ms cubic-bezier(.3, 1.3, .5, 1); }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+    .card-inner { display: grid; grid-template-columns: auto 1fr; gap: 20px; padding: 26px; }
+    .card-cover { display: flex; width: 116px; justify-content: center; align-items: flex-start; }
+    .card-cover svg { display: block; width: 74px; height: auto; overflow: visible; }
+    .card-cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px 8px 8px 4px;
+      box-shadow: -3px 0 0 rgba(0, 0, 0, .12) inset, 0 8px 18px rgba(70, 50, 20, .25);
+      animation: fade-in 260ms ease;
+    }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } }
+    .card-title { margin: 0; padding: 0 30px 0 0; border: 0; font: 600 1.4rem/1.2 Fraunces, Georgia, serif; }
+    .card-meta { margin: 6px 0 14px; color: var(--lib-muted); font-size: .92rem; }
+    .card-review { line-height: 1.65; }
+    .card-review p { margin: 0 0 11px; }
+    .card-review .empty { color: var(--lib-muted); font-style: italic; }
+    .card-link { display: inline-block; margin-top: 4px; color: var(--lib-link); font-weight: 600; }
+    .card-link[hidden] { display: none; }
+    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 4px; }
+    /* Spotlight: lift one book, show its tag, dim everything else */
+    .shelves.spotlighting .book, .shelves.spotlighting .filler, .shelves.spotlighting .plant { opacity: .3; transition: opacity 300ms ease; }
+    .shelves.spotlighting .book.spotlight { z-index: 6; opacity: 1; animation: spot-bounce 900ms cubic-bezier(.3, 1.4, .5, 1); transform: translateY(-14px) rotate(-2deg); }
+    .book.spotlight .tag { opacity: 1; transform: translate(-50%, 0) rotate(calc(-1 * var(--tilt, 0deg))); }
+    @keyframes spot-bounce { 0%, 100% { transform: translateY(-14px) rotate(-2deg); } 50% { transform: translateY(-22px) rotate(1deg); } }
+    .close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--lib-button);
+      color: var(--lib-ink);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .close:hover { filter: brightness(.95); }
+
+    @media (max-width: 560px) {
+      :root { --shelf-h: 104px; }
+      .card-inner { grid-template-columns: 1fr; }
+      .card-cover { width: 96px; justify-content: flex-start; }
+    }
+    /* ---------- Dark mode: a warm room lit by a little lamp ---------- */
+    :root[data-theme="dark"] {
+      --lib-paper: #2b2019;
+      --lib-ink: #f6e8cb;
+      --lib-muted: #cdb893;
+      --lib-accent: #f0955a;
+      --lib-tag: #3d2e23;
+      --lib-card: #35281f;
+      --lib-hover: rgba(255, 214, 150, .09);
+      --lib-link: #8fd3c5;
+      --lib-button: #45352a;
+      --shelf: #d9a548;
+    }
+    :root[data-theme="dark"] .paper {
+      background:
+        radial-gradient(ellipse 55% 75% at var(--lamp-x) 0%, rgba(255, 190, 105, .30), rgba(255, 170, 90, .10) 45%, transparent 75%),
+        radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, .35), transparent 60%),
+        var(--lib-paper);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .4), inset 0 0 60px rgba(0, 0, 0, .35);
+      transition: background 500ms ease;
+    }
+    :root[data-theme="dark"] .plant [stroke="#263a4d"] { stroke: #b9c9b0; } /* the navy fern would vanish on dark wood */
+    :root[data-theme="dark"] .reading-log { box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+    :root[data-theme="dark"] .log-item { border-bottom-color: rgba(255, 220, 170, .1); }
+    :root[data-theme="dark"] .tag { box-shadow: 0 6px 16px rgba(0, 0, 0, .45); }
+    :root[data-theme="dark"] dialog.book-card::backdrop { background: rgba(10, 6, 3, .6); }
+
+    .paper { --lamp-x: 10%; }
+    .lamp {
+      position: absolute;
+      top: 0;
+      left: var(--lamp-x);
+      z-index: 2;
+      display: none;
+      width: 54px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      transform: translateX(-50%);
+      transform-origin: 50% 0;
+    }
+    :root[data-theme="dark"] .lamp { display: block; animation: sway 1.4s ease-in-out 900ms 2; }
+    .lamp-label {
+      position: absolute;
+      top: 56px;
+      left: calc(100% + 4px);
+      color: var(--lib-muted);
+      font: italic 500 14px/1.2 Fraunces, Georgia, serif;
+      white-space: nowrap;
+      transition: color 300ms ease;
+    }
+    .lamp:hover .lamp-label, .lamp:focus-visible .lamp-label { color: var(--lib-ink); }
+    :root[data-theme="dark"] .paper.lights-off .lamp-label { color: #ffd38a; text-shadow: 0 0 10px rgba(255, 200, 120, .5); }
+    .lamp svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .lamp .bulb { fill: #ffe2a0; filter: drop-shadow(0 0 8px rgba(255, 205, 120, .95)); transition: fill 300ms ease, filter 300ms ease; }
+    .lamp:hover, .lamp:focus-visible { animation: sway 1.2s ease-in-out; outline: none; }
+    .lamp:focus-visible .shade { stroke: var(--lib-ink); stroke-width: 2; }
+    @keyframes sway { 25% { transform: translateX(-50%) rotate(4deg); } 75% { transform: translateX(-50%) rotate(-3deg); } }
+
+    /* Lights off: the room goes dark and only the books I've read glow */
+    :root[data-theme="dark"] .paper.lights-off {
+      background: radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, .4), transparent 60%), #16110d;
+    }
+    :root[data-theme="dark"] .paper.lights-off .lamp .bulb { fill: #6b5a45; filter: none; }
+    :root[data-theme="dark"] .paper.lights-off .filler, :root[data-theme="dark"] .paper.lights-off .plant { filter: brightness(.3) saturate(.5); transition: filter 500ms ease; }
+    :root[data-theme="dark"] .paper.lights-off .book svg { filter: drop-shadow(0 0 7px rgba(255, 205, 120, .55)) drop-shadow(0 0 2px rgba(255, 230, 170, .6)); transition: filter 500ms ease; }
+    :root[data-theme="dark"] .paper.lights-off .heading, :root[data-theme="dark"] .paper.lights-off .reading-log { opacity: .75; transition: opacity 500ms ease; }
+    :root[data-theme="dark"] .paper.lights-off .shelf-line { opacity: .45; transition: opacity 500ms ease; }
+    .filler, .plant, .book svg { transition: filter 500ms ease; }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site">
+    <div class="container">
+      <a class="brand" href="index.html">Isha Talegaonkar</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">About</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><button class="theme-toggle" type="button"><span aria-hidden="true">☾</span> Dark mode</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="library-main">
+    <div class="container">
+    <section class="paper" aria-labelledby="library-title">
+      <button type="button" class="lamp" id="lamp" aria-pressed="true" aria-label="Lamp: lights on. Click to turn the lights off">
+        <svg viewBox="0 0 54 96" aria-hidden="true">
+          <path d="M27 0 V40" stroke="#8a7458" stroke-width="1.6"/>
+          <path d="M23 40 h8 v6 h-8 z" fill="#c9a160"/>
+          <path class="shade" d="M27 44 C12 46 6 58 4 70 H50 C48 58 42 46 27 44 Z" fill="#2e6e6f"/>
+          <path d="M6 66 H48" stroke="#e3aa40" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse class="bulb" cx="27" cy="74" rx="8" ry="6"/>
+          <path class="cord" d="M42 66 V88" stroke="#c9a160" stroke-width="1.3"/>
+          <circle class="cord" cx="42" cy="90" r="2.8" fill="#e3aa40"/>
+        </svg>
+        <span class="lamp-label" id="lamp-label" aria-hidden="true">← turn the lights off</span>
+      </button>
+      <header class="heading">
+        <h1 id="library-title">My little <em>library</em></h1>
+        <p id="count">Pulling books off the shelf…</p>
+        <p class="hint">The books with a little ribbon are ones I’ve read. Point at a title in the log to find it on the shelf, and click any book to open my notes.</p>
+      </header>
+      <div class="library-layout">
+        <div id="shelves" class="shelves" aria-label="Bookshelf"></div>
+        <aside class="reading-log" aria-labelledby="log-title">
+          <h2 id="log-title">Reading log</h2>
+          <div class="log-scroll" id="log"></div>
+        </aside>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <dialog id="card" class="book-card" aria-labelledby="card-title">
+    <button type="button" class="close" id="close" aria-label="Close">×</button>
+    <div class="card-inner">
+      <div class="card-cover" id="card-cover"></div>
+      <div>
+        <h2 id="card-title" class="card-title"></h2>
+        <p id="card-meta" class="card-meta"></p>
+        <div id="card-review" class="card-review"></div>
+        <div class="card-actions">
+          <a id="card-link" class="card-link" target="_blank" rel="noopener noreferrer" hidden>See it on StoryGraph ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Hand-drawn wobble applied to every illustration -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" />
+      <feDisplacementMap in="SourceGraphic" scale="2.4" />
+    </filter>
+  </svg>
+
+  <script>
+    /* ---------- Config ---------- */
+    const REPO = "isha-talegaonkar/isha-talegaonkar.github.io";
+    const BOOK_DIR = "library-books/";
+
+    // Colours sampled from the illustrated bookshelf reference.
+    const COLORS = {
+      teal: "#2e6e6f", navy: "#263a4d", forest: "#4d6b3c", olive: "#a3a957",
+      mustard: "#e3aa40", orange: "#e27a3a", red: "#c84d47", pink: "#eba6a3",
+      blush: "#f2d6c6", cream: "#efe2b3", mint: "#93c9b9", plum: "#5d3f6e", sand: "#e8b97a"
+    };
+    const COLOR_NAMES = Object.keys(COLORS);
+    const LIGHT = new Set(["mustard", "pink", "blush", "cream", "mint", "sand", "olive"]);
+    // Which colours look good drawn on top of each spine colour.
+    const ACCENTS = {
+      dark: ["#f3e6c0", "#eba6a3", "#93c9b9", "#e3aa40", "#f2d6c6"],
+      light: ["#2e6e6f", "#c84d47", "#4d6b3c", "#263a4d", "#e27a3a"]
+    };
+
+    const FALLBACK_BOOKS = [
+      ["The Dutch House", "Ann Patchett"], ["The Wedding People", "Alison Espach"],
+      ["Yesteryear", "Caro Claire Burke"], ["The Word Is Murder", "Anthony Horowitz"],
+      ["The Adventures of Amina al-Sirafi", "S. A. Chakraborty"], ["Broken Country", "Clare Leslie Hall"],
+      ["The Possession of Alba Díaz", "Isabel Cañas"], ["The God of Small Things", "Arundhati Roy"]
+    ].map(([title, author], i) => ({ title, author, finished: "2026", order: i + 1, review: "" }));
+
+    /* ---------- Small helpers ---------- */
+    function hash(text) {
+      let h = 2166136261;
+      for (const ch of text) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function rng(seed) {
+      let s = seed || 1;
+      return () => { s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x6d2b79f5 | 0; return ((s >>> 0) % 10000) / 10000; };
+    }
+    const pick = (r, list) => list[Math.floor(r() * list.length)];
+    const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const svgEl = (w, h, inner) =>
+      `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><g filter="url(#wobble)">${inner}</g></svg>`;
+
+    /* ---------- Loading Markdown books ---------- */
+    function resolveColor(value, title) {
+      const v = (value || "").trim().toLowerCase();
+      if (COLORS[v]) return { name: v, hex: COLORS[v] };
+      if (/^#[\da-f]{6}$/.test(v)) {
+        const [r, g, b] = [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16));
+        return { name: (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "cream" : "navy", hex: v };
+      }
+      const name = COLOR_NAMES[hash(title) % COLOR_NAMES.length];
+      return { name, hex: COLORS[name] };
+    }
+
+    function parseBook(markdown, filename) {
+      const match = markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)([\s\S]*)$/);
+      if (!match) throw new Error(`${filename} needs front matter between --- lines`);
+      const fields = {};
+      for (const line of match[1].split(/\r?\n/)) {
+        const field = line.match(/^([\w-]+):\s*(.*?)\s*$/);
+        if (field) fields[field[1]] = field[2].replace(/^(["'])(.*)\1$/, "$2");
+      }
+      if (!fields.title || !fields.author) throw new Error(`${filename} needs a title and author`);
+      return {
+        title: fields.title,
+        author: fields.author,
+        finished: fields.finished || "",
+        rating: fields.rating || "",
+        order: Number(fields.order) || 9999,
+        cover: fields.cover || "",
+        storygraph: /^https:\/\/app\.thestorygraph\.com\//.test(fields.storygraph || "") ? fields.storygraph : "",
+        coverImage: /^https:\/\//.test(fields.coverImage || "") ? fields.coverImage : "",
+        review: match[2].trim()
+      };
+    }
+
+    // Local preview (python -m http.server) serves a folder listing we can read.
+    async function listFromFolder() {
+      const res = await fetch(BOOK_DIR, { cache: "no-cache" });
+      if (!res.ok || !(res.headers.get("content-type") || "").includes("html")) return [];
+      const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+      return [...doc.querySelectorAll("a[href$='.md']")].map((a) => decodeURIComponent(a.getAttribute("href").split("/").pop()));
+    }
+    // GitHub Pages has no folder listing, so ask the GitHub API what's in the folder.
+    async function listFromGitHub() {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${BOOK_DIR}?ref=main`, { headers: { Accept: "application/vnd.github+json" } });
+      if (!res.ok) return [];
+      return (await res.json()).filter((f) => f.type === "file" && f.name.endsWith(".md")).map((f) => f.name);
+    }
+
+    // Books are placed in the order I finished them, so a new book always lands after the rest.
+    // `finished` can be "2027", "March 2027", "14 March 2027" or "2027-03-14"; books without one go last.
+    // `order` is optional and only breaks ties between books finished in the same period.
+    const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    function finishedKey(text) {
+      const value = String(text || "").toLowerCase();
+      const iso = value.match(/(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/);
+      if (iso) return +iso[1] * 10000 + +iso[2] * 100 + (+iso[3] || 0);
+      const year = value.match(/\b(\d{4})\b/);
+      if (!year) return Infinity;
+      const month = MONTHS.findIndex((m) => value.includes(m)) + 1;
+      const day = month ? +(value.replace(year[1], "").match(/\b(\d{1,2})\b/) || [0, 0])[1] : 0;
+      return +year[1] * 10000 + month * 100 + day;
+    }
+    const byReadingOrder = (a, b) =>
+      (finishedKey(a.finished) - finishedKey(b.finished)) || (a.order - b.order) || a.title.localeCompare(b.title);
+
+    async function getBooks() {
+      let names = [];
+      try { names = await listFromFolder(); } catch {}
+      if (!names.length) { try { names = await listFromGitHub(); } catch {} }
+      if (!names.length) return FALLBACK_BOOKS;
+      const results = await Promise.allSettled(names.map(async (name) => {
+        const url = BOOK_DIR + encodeURIComponent(name);
+        let res;
+        try { res = await fetch(url, { cache: "no-cache" }); } catch { res = null; }
+        if (!res?.ok) res = await fetch(url, { cache: "reload" }); // one retry for flaky connections
+        if (!res.ok) throw new Error(`Could not load ${name}`);
+        return parseBook(await res.text(), name);
+      }));
+      results.filter((r) => r.status === "rejected").forEach((r) => console.warn(r.reason));
+      const books = results.filter((r) => r.status === "fulfilled").map((r) => r.value);
+      return books.length ? books.sort(byReadingOrder) : FALLBACK_BOOKS;
+    }
+
+    /* ---------- Drawing spines ---------- */
+    function wobblyRect(w, h, r) {
+      const j = () => (r() - 0.5) * 1.6;
+      const top = 2 + r() * 2;
+      return `M${1 + j()} ${h} L${0.5 + j()} ${top + 3} Q${0.5} ${top} ${4 + j()} ${top + j() * .5} L${w - 4 + j()} ${top + j() * .5} Q${w - 0.5} ${top} ${w - 0.5 + j()} ${top + 3} L${w - 1 + j()} ${h} Z`;
+    }
+
+    function spineDecor(type, w, h, accent, r) {
+      const cx = w / 2;
+      const s = (x) => x.toFixed(1);
+      const stroke = `stroke="${accent}" stroke-width="${Math.max(1.4, w / 22)}" stroke-linecap="round" fill="none"`;
+      switch (type) {
+        case "bands": {
+          const bw = Math.max(2.5, h * 0.022), gap = bw * 1.9;
+          let out = "";
+          for (let i = 0; i < 3; i++) out += `<rect x="3" y="${s(h * 0.1 + i * gap)}" width="${w - 6}" height="${s(bw)}" rx="1" fill="${accent}"/>`;
+          for (let i = 0; i < 2; i++) out += `<rect x="3" y="${s(h * 0.84 + i * gap)}" width="${w - 6}" height="${s(bw)}" rx="1" fill="${accent}"/>`;
+          return out;
+        }
+        case "dashes": {
+          let out = "";
+          const n = Math.round(h / 11);
+          for (let i = 0; i < n; i++) {
+            const y = h * 0.14 + i * (h * 0.72 / n);
+            const x1 = w * (0.22 + r() * 0.1), x2 = w * (0.68 + r() * 0.12);
+            out += `<path d="M${s(x1)} ${s(y)} L${s(x2)} ${s(y + (r() - .5) * 1.5)}" ${stroke}/>`;
+          }
+          return out;
+        }
+        case "sprig": {
+          let out = `<path d="M${s(cx)} ${s(h * .88)} C${s(cx - 2)} ${s(h * .6)} ${s(cx + 2)} ${s(h * .35)} ${s(cx)} ${s(h * .14)}" ${stroke}/>`;
+          for (let y = h * 0.78; y > h * 0.2; y -= h * 0.09) {
+            const len = Math.min(w * 0.32, 12);
+            out += `<path d="M${s(cx)} ${s(y)} q${s(-len * .5)} ${s(-len * .2)} ${s(-len)} ${s(-len * .9)}" ${stroke}/>`;
+            out += `<path d="M${s(cx)} ${s(y - h * .04)} q${s(len * .5)} ${s(-len * .2)} ${s(len)} ${s(-len * .9)}" ${stroke}/>`;
+          }
+          return out;
+        }
+        case "leaves": {
+          let out = `<path d="M${s(cx)} ${s(h * .88)} L${s(cx)} ${s(h * .16)}" ${stroke}/>`;
+          for (let y = h * 0.76; y > h * 0.2; y -= h * 0.12) {
+            const lw = Math.min(w * 0.22, 7), lh = lw * 1.9;
+            out += `<ellipse cx="${s(cx - lw)}" cy="${s(y)}" rx="${s(lw * .55)}" ry="${s(lh * .5)}" transform="rotate(-40 ${s(cx - lw)} ${s(y)})" fill="${accent}"/>`;
+            out += `<ellipse cx="${s(cx + lw)}" cy="${s(y - h * .05)}" rx="${s(lw * .55)}" ry="${s(lh * .5)}" transform="rotate(40 ${s(cx + lw)} ${s(y - h * .05)})" fill="${accent}"/>`;
+          }
+          return out;
+        }
+        case "bloom": {
+          const fy = h * 0.3;
+          let out = `<path d="M${s(cx)} ${s(h * .86)} C${s(cx + 3)} ${s(h * .6)} ${s(cx - 3)} ${s(h * .45)} ${s(cx)} ${s(fy)}" ${stroke}/>`;
+          out += `<path d="M${s(cx)} ${s(h * .62)} q${s(-w * .25)} ${s(-2)} ${s(-w * .28)} ${s(-h * .08)}" ${stroke}/>`;
+          out += `<path d="M${s(cx)} ${s(h * .5)} q${s(w * .25)} ${s(-2)} ${s(w * .28)} ${s(-h * .08)}" ${stroke}/>`;
+          const pr = Math.min(w * 0.12, 4.5);
+          for (let a = 0; a < 5; a++) {
+            const ang = (a / 5) * Math.PI * 2;
+            out += `<circle cx="${s(cx + Math.cos(ang) * pr * 1.3)}" cy="${s(fy + Math.sin(ang) * pr * 1.3)}" r="${s(pr)}" fill="${accent}"/>`;
+          }
+          return out;
+        }
+        case "dots": {
+          let out = "";
+          for (let i = 0; i < 6; i++) out += `<circle cx="${s(w * (0.25 + r() * 0.5))}" cy="${s(h * (0.2 + r() * 0.6))}" r="${s(Math.max(1.4, w / 18))}" fill="${accent}"/>`;
+          return out + `<rect x="3" y="${s(h * .1)}" width="${w - 6}" height="${s(h * .025)}" fill="${accent}"/>`;
+        }
+        default: { // label
+          const lh = h * 0.18;
+          return `<rect x="${s(w * .2)}" y="${s(h * .16)}" width="${s(w * .6)}" height="${s(lh)}" rx="2" fill="${accent}"/>` +
+            `<rect x="3" y="${s(h * .86)}" width="${w - 6}" height="${s(h * .025)}" fill="${accent}"/>` +
+            `<rect x="3" y="${s(h * .9)}" width="${w - 6}" height="${s(h * .025)}" fill="${accent}"/>`;
+        }
+      }
+    }
+
+    function drawSpine(book, w, h, { ribbon = false } = {}) {
+      const r = rng(hash(book.title + book.author));
+      const color = resolveColor(book.cover, book.title);
+      const accent = pick(r, LIGHT.has(color.name) ? ACCENTS.light : ACCENTS.dark);
+      const type = pick(r, ["bands", "dashes", "sprig", "leaves", "bloom", "dots", "label", "sprig", "dashes"]);
+      const body = wobblyRect(w, h, r);
+      const shade = `<path d="M1 ${h} L1 ${6} L${Math.max(4, w * .14)} 5 L${Math.max(4, w * .14)} ${h} Z" fill="#000" opacity=".08"/>`;
+      let ribbonSvg = "";
+      if (ribbon) { // a bookmark ribbon peeking out of the top marks the books I've read
+        const rw = Math.max(9, Math.min(13, w * 0.28)), rx = w * 0.55, top = -Math.max(22, h * 0.17);
+        const rc = ["red", "orange", "pink"].includes(color.name) ? "#e3aa40" : "#c84d47";
+        ribbonSvg = `<path d="M${rx} 10 L${rx} ${top} L${rx + rw / 2} ${top + rw * .55} L${rx + rw} ${top} L${rx + rw} 10 Z" fill="${rc}"/>`;
+      }
+      const inner = `${ribbonSvg}<path class="body" d="${body}" fill="${color.hex}"/>${shade}${spineDecor(type, w, h, accent, r)}`;
+      return svgEl(w, h, inner);
+    }
+
+    /* ---------- Plants between the books ---------- */
+    const PLANTS = [
+      // leafy sprig
+      (h) => { const w = h * .42; return [w, svgEl(w, h, `<path d="M${w / 2} ${h} C${w / 2 - 2} ${h * .6} ${w / 2 + 3} ${h * .3} ${w / 2} ${h * .05}" stroke="#4d6b3c" stroke-width="2.4" fill="none" stroke-linecap="round"/>` +
+        [.78, .6, .42, .26].map((y, i) => { const side = i % 2 ? 1 : -1; const cx = w / 2 + side * w * .24, cy = h * y; return `<ellipse cx="${cx}" cy="${cy}" rx="${w * .2}" ry="${h * .065}" transform="rotate(${side * -35} ${cx} ${cy})" fill="#4d6b3c"/>`; }).join("") +
+        `<ellipse cx="${w / 2}" cy="${h * .06}" rx="${w * .1}" ry="${h * .05}" fill="#4d6b3c"/>`)]; },
+      // fern line drawing
+      (h) => { const w = h * .4; let d = `M${w / 2} ${h} L${w / 2} ${h * .08}`; for (let y = h * .85; y > h * .12; y -= h * .085) { const l = w * .42 * (0.5 + (y / h) * .6); d += ` M${w / 2} ${y} l${-l} ${-l * .7} M${w / 2} ${y} l${l} ${-l * .7}`; }
+        return [w, svgEl(w, h, `<path d="${d}" stroke="#263a4d" stroke-width="1.6" fill="none" stroke-linecap="round"/>`)]; },
+      // red flowers
+      (h) => { const w = h * .5; const fl = (x, y, c) => [0, 1, 2, 3, 4].map((a) => `<circle cx="${(x + Math.cos(a * 1.257) * 4.6).toFixed(1)}" cy="${(y + Math.sin(a * 1.257) * 4.6).toFixed(1)}" r="4.2" fill="${c}"/>`).join("") + `<circle cx="${x}" cy="${y}" r="2.2" fill="#f0c04f"/>`;
+        return [w, svgEl(w, h, `<path d="M${w * .5} ${h} C${w * .5} ${h * .7} ${w * .3} ${h * .45} ${w * .28} ${h * .25} M${w * .5} ${h * .75} C${w * .6} ${h * .6} ${w * .75} ${h * .5} ${w * .74} ${h * .42}" stroke="#4d6b3c" stroke-width="2" fill="none" stroke-linecap="round"/>` +
+          `<ellipse cx="${w * .32}" cy="${h * .68}" rx="${w * .16}" ry="${h * .05}" transform="rotate(30 ${w * .32} ${h * .68})" fill="#4d6b3c"/><ellipse cx="${w * .68}" cy="${h * .82}" rx="${w * .16}" ry="${h * .05}" transform="rotate(-30 ${w * .68} ${h * .82})" fill="#4d6b3c"/>` +
+          fl(w * .28, h * .22, "#d9553f") + fl(w * .74, h * .4, "#e8857a"))]; },
+      // grass tuft
+      (h) => { const hh = h * .45, w = h * .38; const blades = [-.4, -.2, 0, .18, .38].map((dx, i) => `<path d="M${w / 2} ${h} q${dx * w * .3} ${-hh * .5} ${dx * w} ${-hh * (0.7 + (i % 2) * .3)}" stroke="${i % 2 ? "#93c9b9" : "#6f9a6a"}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("");
+        return [w, svgEl(w, h, blades + `<circle cx="${w * .25}" cy="${h - hh * .9}" r="2.6" fill="#e3aa40"/><circle cx="${w * .8}" cy="${h - hh * .75}" r="2.2" fill="#e3aa40"/>`)]; },
+      // sprig in a little vase
+      (h) => { const w = h * .36, vh = h * .3; return [w, svgEl(w, h, `<path d="M${w / 2} ${h - vh} C${w * .4} ${h * .45} ${w * .3} ${h * .3} ${w * .25} ${h * .12} M${w / 2} ${h - vh} C${w * .6} ${h * .5} ${w * .75} ${h * .35} ${w * .78} ${h * .2}" stroke="#c84d47" stroke-width="1.8" fill="none" stroke-linecap="round"/>` +
+        [[.25, .12], [.78, .2], [.36, .3], [.68, .38]].map(([x, y]) => `<ellipse cx="${w * x}" cy="${h * y}" rx="3.4" ry="5" fill="#e8857a"/>`).join("") +
+        `<path d="M${w * .18} ${h - vh} h${w * .64} l-2 ${vh - 1} h${-w * .64 + 4} Z" fill="#e3aa40"/>`)]; },
+      // big monstera-ish leaf
+      (h) => { const w = h * .44; return [w, svgEl(w, h, `<path d="M${w * .5} ${h} C${w * .5} ${h * .7} ${w * .45} ${h * .55} ${w * .5} ${h * .4}" stroke="#2e6e6f" stroke-width="2" fill="none"/>` +
+        `<path d="M${w * .5} ${h * .42} C${w * -.05} ${h * .38} ${w * .05} ${h * .05} ${w * .5} ${h * .02} C${w * .95} ${h * .05} ${w * 1.05} ${h * .38} ${w * .5} ${h * .42} Z" fill="#2e6e6f"/>` +
+        `<path d="M${w * .5} ${h * .4} L${w * .5} ${h * .06} M${w * .5} ${h * .3} l${-w * .25} ${-h * .08} M${w * .5} ${h * .3} l${w * .25} ${-h * .08} M${w * .5} ${h * .18} l${-w * .2} ${-h * .07} M${w * .5} ${h * .18} l${w * .2} ${-h * .07}" stroke="#93c9b9" stroke-width="1.3" fill="none" stroke-linecap="round"/>`)]; }
+    ];
+
+    // Every plant sits in something: a vase, pot or jar (PLANTS[4] already has its own vase).
+    // Index matches PLANTS: sprig, fern, flowers, grass, (vase), big leaf.
+    const VESSELS = [
+      { kind: "jar", color: "#efe2b3", band: "#93c9b9", height: 0.22 },
+      { kind: "pot", color: "#c8693f", band: "#e3aa40", height: 0.22 },
+      { kind: "bud", color: "#2e6e6f", band: "#93c9b9", height: 0.28 },
+      { kind: "pot", color: "#e3aa40", band: "#c84d47", height: 0.16 },
+      null,
+      { kind: "pot", color: "#c8693f", band: "#efe2b3", height: 0.22 }
+    ];
+
+    function vesselSvg({ kind, color, band }, vw, vh) {
+      const f = (n) => n.toFixed(1);
+      if (kind === "bud") {
+        return `<path d="M${f(vw * .36)} 0 H${f(vw * .64)} V${f(vh * .32)} C${f(vw * 1.05)} ${f(vh * .42)} ${f(vw * 1.02)} ${f(vh * .98)} ${f(vw * .5)} ${f(vh)} C${f(vw * -.02)} ${f(vh * .98)} ${f(vw * -.05)} ${f(vh * .42)} ${f(vw * .36)} ${f(vh * .32)} Z" fill="${color}"/>` +
+          `<path d="M${f(vw * .12)} ${f(vh * .66)} Q${f(vw * .5)} ${f(vh * .74)} ${f(vw * .88)} ${f(vh * .66)}" stroke="${band}" stroke-width="2" fill="none" stroke-linecap="round"/>` +
+          `<ellipse cx="${f(vw * .3)}" cy="${f(vh * .55)}" rx="${f(vw * .06)}" ry="${f(vh * .1)}" fill="#fff" opacity=".25"/>`;
+      }
+      if (kind === "jar") {
+        return `<rect x="${f(vw * .1)}" y="0" width="${f(vw * .8)}" height="${f(vh)}" rx="${f(vw * .16)}" fill="${color}"/>` +
+          `<rect x="${f(vw * .04)}" y="0" width="${f(vw * .92)}" height="${f(vh * .16)}" rx="2" fill="${band}"/>` +
+          `<path d="M${f(vw * .26)} ${f(vh * .35)} V${f(vh * .75)}" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round"/>`;
+      }
+      // pot
+      return `<path d="M${f(vw * .1)} ${f(vh * .26)} H${f(vw * .9)} L${f(vw * .78)} ${f(vh)} H${f(vw * .22)} Z" fill="${color}"/>` +
+        `<rect x="0" y="0" width="${f(vw)}" height="${f(vh * .28)}" rx="2" fill="${color}"/>` +
+        `<rect x="0" y="${f(vh * .2)}" width="${f(vw)}" height="${f(vh * .08)}" fill="#000" opacity=".12"/>` +
+        `<path d="M${f(vw * .3)} ${f(vh * .58)} h${f(vw * .4)}" stroke="${band}" stroke-width="2" stroke-linecap="round"/>`;
+    }
+
+    function makePlant(seed, shelfH) {
+      const r = rng(seed);
+      const h = shelfH * (0.55 + r() * 0.35);
+      const index = seed % PLANTS.length;
+      const vessel = VESSELS[index];
+      const el = document.createElement("span");
+      el.className = "plant";
+      if (!vessel) {
+        const [w, svg] = PLANTS[index](h);
+        el.innerHTML = svg;
+        return { el, width: w };
+      }
+      const vh = Math.max(14, h * vessel.height);
+      const [w, plantSvg] = PLANTS[index](h - vh + 5); // stems tuck into the vase
+      const vw = Math.min(32, Math.max(16, w * 0.62));
+      const W = Math.max(w, vw);
+      el.innerHTML =
+        `<svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" aria-hidden="true">` +
+        `<g transform="translate(${(W - w) / 2} 0)">${plantSvg}</g>` +
+        `<g filter="url(#wobble)" transform="translate(${(W - vw) / 2} ${h - vh})">${vesselSvg(vessel, vw, vh)}</g>` +
+        `</svg>`;
+      return { el, width: W };
+    }
+
+    /* ---------- Shelves ---------- */
+    const shelvesEl = document.getElementById("shelves");
+    const dialog = document.getElementById("card");
+
+    function bookSize(key, shelfH) {
+      const r = rng(hash(key) ^ 0x9e37);
+      const scale = shelfH / 160;
+      return {
+        w: Math.round((34 + r() * 26) * scale),
+        h: Math.round(shelfH * (0.7 + r() * 0.28)),
+        tilt: r() < 0.08 ? (r() < .5 ? -1 : 1) * (4 + r() * 3) : 0
+      };
+    }
+    const footprint = (w, tilt) => w + Math.abs(tilt) * 1.3;
+
+    const shelfButtons = new Map(); // book -> its spine on the shelf
+    function makeBook(book, shelfH) {
+      const { w, h, tilt } = bookSize(book.author + book.title, shelfH);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "book";
+      btn.style.setProperty("--tilt", `${tilt}deg`);
+      btn.setAttribute("aria-label", `${book.title} by ${book.author}`);
+      btn.innerHTML = drawSpine(book, w, h, { ribbon: true }) +
+        `<span class="tag" aria-hidden="true"><strong>${escapeHtml(book.title)}</strong><span>${escapeHtml(book.author)}</span></span>`;
+      btn.addEventListener("click", () => openCard(book));
+      btn.addEventListener("mouseenter", () => markLogItem(book, true));
+      btn.addEventListener("mouseleave", () => markLogItem(book, false));
+      btn.addEventListener("focus", () => markLogItem(book, true));
+      btn.addEventListener("blur", () => markLogItem(book, false));
+      shelfButtons.set(book, btn);
+      return { el: btn, width: footprint(w, tilt) };
+    }
+
+    // Decorative spines that fill out the shelves. Real books replace them as the library grows.
+    function makeFiller(key, shelfH) {
+      const { w, h, tilt } = bookSize(key, shelfH);
+      const el = document.createElement("span");
+      el.className = "filler";
+      el.style.setProperty("--tilt", `${tilt}deg`);
+      el.innerHTML = drawSpine({ title: key, author: "", cover: "" }, w, h);
+      return { el, width: footprint(w, tilt), filler: true };
+    }
+
+    function shelfLine(seed) {
+      const r = rng(seed);
+      const pts = Array.from({ length: 7 }, (_, i) => `${(i / 6) * 1000} ${6 + (r() - .5) * 3}`);
+      return `<svg class="shelf-line" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts[0]} L${pts.slice(1).join(" L")}" vector-effect="non-scaling-stroke"/></svg>`;
+    }
+
+    const MIN_SHELF = 100, LINE_SPACE = 10;
+    function fitShelfHeight(count) {
+      // Everything on the page that isn't shelves: site header, title, padding.
+      const chrome = document.body.offsetHeight - shelvesEl.offsetHeight;
+      const gap = parseFloat(getComputedStyle(shelvesEl).rowGap) || 16;
+      const room = innerHeight - chrome - 4;
+      return Math.floor((room - gap * (count - 1)) / count - LINE_SPACE);
+    }
+
+    function render(books) {
+      const probe = document.createElement("div");
+      probe.className = "shelf-items";
+      probe.style.cssText = "position:absolute;visibility:hidden;left:0;right:0";
+      shelvesEl.appendChild(probe);
+      const capacity = probe.clientWidth - parseFloat(getComputedStyle(probe).paddingLeft) * 2 - 2;
+      probe.remove();
+      const GAP = 3;
+
+      // Books keep a comfortable size; the bookcase shows as many shelves (2–4) as fit in the window.
+      const preferred = Math.round(Math.min(190, Math.max(120, innerWidth * 0.16)));
+      let shelfCount = 2;
+      while (shelfCount < 4 && fitShelfHeight(shelfCount + 1) >= preferred * 0.85) shelfCount++;
+      const sizeFor = (count) => Math.max(MIN_SHELF, Math.min(preferred, fitShelfHeight(count)));
+      let H = sizeFor(shelfCount), real;
+      // Once my books would fill ~80% of the shelves, add another shelf.
+      for (;;) {
+        real = books.map((b) => makeBook(b, H));
+        const realWidth = real.reduce((sum, b) => sum + b.width + GAP, 0);
+        if (realWidth <= capacity * 0.8 * shelfCount) break;
+        shelfCount++;
+        H = sizeFor(shelfCount);
+      }
+      shelvesEl.style.setProperty("--shelf-h", `${H}px`);
+
+      // 1. Lay out each shelf with filler spines and plants only. This layout depends on the
+      //    window size, not on my books, so it stays put as the library grows.
+      const shelves = [];
+      for (let s = 0; s < shelfCount; s++) {
+        const r = rng(s * 7919 + 17);
+        const row = [];
+        let used = 0;
+        for (let k = 0, misses = 0; misses < 4; k++) {
+          const f = makeFiller(`shelf${s}-${k}`, H);
+          if (used + f.width + GAP <= capacity) { row.push(f); used += f.width + GAP; }
+          else misses++;
+        }
+        const plantCount = capacity > 560 ? 2 : 1;
+        for (let p = 0; p < plantCount; p++) {
+          const plant = makePlant(s * 3 + p + 1, H);
+          // make room by dropping fillers from the right-hand end
+          while (used + plant.width + GAP > capacity && row.length) used -= row.pop().width + GAP;
+          row.splice(1 + Math.floor(r() * Math.max(1, row.length - 2)), 0, plant);
+          used += plant.width + GAP;
+        }
+        shelves.push({ row, used });
+      }
+
+      // 2. Each book takes over one filler's spot. Books go round the shelves in reading order,
+      //    and each shelf fills middle-out (½, ¼, ¾, ⅛ …) so ribbons stay spread out. A spot depends
+      //    only on the books before it, so adding a new book swaps out one filler and nothing moves.
+      const vdc = (n) => { let x = 0, d = 1; while (n) { d *= 2; x += (n & 1) / d; n >>= 1; } return x; };
+      const realOnShelf = new Array(shelfCount).fill(0), onShelf = new Array(shelfCount).fill(0);
+      books.forEach((book, i) => {
+        for (let tries = 0; tries < shelfCount; tries++) {
+          const s = (i + tries) % shelfCount;
+          const { row } = shelves[s];
+          // keep some fillers on every shelf so it never looks like a solid wall of ribbons
+          if (realOnShelf[s] + real[i].width > capacity * 0.85) continue;
+          const jitter = (rng(s * 31 + onShelf[s] + 1)() - 0.5) * 0.08;
+          const target = Math.round(Math.min(1, Math.max(0, vdc(onShelf[s] + 1) + jitter)) * (row.length - 1));
+          let idx = -1;
+          for (let d = 0; d < row.length && idx < 0; d++) {
+            if (row[target + d]?.filler) idx = target + d;
+            else if (row[target - d]?.filler) idx = target - d;
+          }
+          if (idx < 0) continue;
+          shelves[s].used += real[i].width - row[idx].width;
+          realOnShelf[s] += real[i].width + GAP;
+          onShelf[s]++;
+          row[idx] = real[i];
+          break;
+        }
+      });
+
+      // 3. If a shelf got too wide, drop fillers from its right-hand end.
+      shelvesEl.innerHTML = "";
+      shelves.forEach(({ row, used }, s) => {
+        for (let k = row.length - 1; used > capacity && k >= 0; k--) {
+          if (row[k].filler) { used -= row[k].width + GAP; row.splice(k, 1); }
+        }
+        const shelf = document.createElement("div");
+        shelf.className = "shelf";
+        shelf.setAttribute("role", "group");
+        shelf.setAttribute("aria-label", `Shelf ${s + 1}`);
+        const items = document.createElement("div");
+        items.className = "shelf-items";
+        row.forEach((it) => items.appendChild(it.el));
+        shelf.appendChild(items);
+        shelf.insertAdjacentHTML("beforeend", shelfLine(s * 13 + 5));
+        shelvesEl.appendChild(shelf);
+      });
+    }
+
+    /* ---------- Book card ---------- */
+    function renderMarkdown(source) {
+      return source.split(/\n\s*\n/).map((para) => {
+        let safe = escapeHtml(para.trim()).replace(/\n/g, "<br>");
+        safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/`([^`]+)`/g, "<code>$1</code>");
+        return `<p>${safe}</p>`;
+      }).join("");
+    }
+
+    // Real cover photos come from Open Library (free, no key). Lookups are cached in localStorage.
+    async function findCoverUrl(book) {
+      if (book.coverImage) return book.coverImage;
+      const key = `library-cover:${book.title}|${book.author}`;
+      const cached = localStorage.getItem(key);
+      if (cached !== null) return cached;
+      const params = new URLSearchParams({ title: book.title, author: book.author, fields: "cover_i", limit: "5" });
+      const res = await fetch(`https://openlibrary.org/search.json?${params}`);
+      if (!res.ok) return "";
+      const doc = (await res.json()).docs.find((d) => d.cover_i);
+      const url = doc ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg?default=false` : "";
+      try { localStorage.setItem(key, url); } catch {}
+      return url;
+    }
+
+    let openedBook = null;
+    async function showCover(book) {
+      const box = document.getElementById("card-cover");
+      box.innerHTML = drawSpine(book, 74, 150, { ribbon: true }); // illustrated spine until the photo arrives
+      try {
+        const url = await findCoverUrl(book);
+        if (!url || openedBook !== book) return;
+        const img = new Image();
+        img.alt = `Cover of ${book.title}`;
+        img.onload = () => { if (openedBook === book) box.replaceChildren(img); };
+        img.src = url;
+      } catch (error) {
+        console.info("No cover photo for", book.title, error);
+      }
+    }
+
+    function openCard(book) {
+      openedBook = book;
+      showCover(book);
+      document.getElementById("card-title").textContent = book.title;
+      document.getElementById("card-meta").textContent =
+        [book.author, book.finished && `read ${book.finished}`, book.rating && `★ ${book.rating}`].filter(Boolean).join(" · ");
+      document.getElementById("card-review").innerHTML = book.review
+        ? renderMarkdown(book.review)
+        : '<p class="empty">No notes yet. This one’s still settling in.</p>';
+      const link = document.getElementById("card-link");
+      link.href = book.storygraph || "#";
+      link.hidden = !book.storygraph;
+      dialog.showModal();
+    }
+
+    /* ---------- Reading log ---------- */
+    const logEl = document.getElementById("log");
+    const logButtons = new Map(); // book -> its entry in the log
+
+    function spotlight(book, on) {
+      const spine = shelfButtons.get(book);
+      shelvesEl.classList.toggle("spotlighting", on && !!spine);
+      shelvesEl.querySelectorAll(".spotlight").forEach((el) => el.classList.remove("spotlight"));
+      if (on && spine) spine.classList.add("spotlight");
+    }
+
+    function markLogItem(book, on) {
+      const item = logButtons.get(book);
+      if (!item) return;
+      item.classList.toggle("is-active", on);
+      if (on) item.scrollIntoView({ block: "nearest" });
+    }
+
+    // Look covers up a few at a time so a big library doesn't flood Open Library.
+    function queueCovers(jobs, concurrency = 4) {
+      let next = 0;
+      const worker = async () => {
+        while (next < jobs.length) {
+          const [book, box] = jobs[next++];
+          try {
+            const url = await findCoverUrl(book);
+            if (!url) continue;
+            await new Promise((resolve) => {
+              const img = new Image();
+              img.alt = "";
+              img.onload = () => { box.appendChild(img); resolve(); };
+              img.onerror = resolve;
+              img.src = url;
+            });
+          } catch {}
+        }
+      };
+      for (let i = 0; i < concurrency; i++) worker();
+    }
+
+    function renderLog(books) {
+      logEl.innerHTML = "";
+      const jobs = [];
+      // Group by the year in `finished`, newest year first; books without one go last.
+      const yearOf = (b) => (String(b.finished).match(/\d{4}/) || [""])[0];
+      const years = [...new Set(books.map(yearOf))].sort((a, b) => (b || "0").localeCompare(a || "0"));
+      let n = 0;
+      years.forEach((year) => {
+        const group = books.filter((b) => yearOf(b) === year);
+        if (years.length > 1 || year) logEl.insertAdjacentHTML("beforeend", `<p class="log-year">${escapeHtml(year || "Undated")}</p>`);
+        const ol = document.createElement("ol");
+        ol.className = "log-list";
+        group.forEach((book) => {
+          n++;
+          const color = resolveColor(book.cover, book.title);
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "log-item";
+          btn.setAttribute("aria-label", [`${book.title} by ${book.author}`, book.finished && `read ${book.finished}`].filter(Boolean).join(", "));
+          btn.innerHTML =
+            `<span class="log-num" aria-hidden="true">${n}</span>` +
+            `<span class="log-thumb" style="--spine:${color.hex}" aria-hidden="true"></span>` +
+            `<span class="log-text" aria-hidden="true"><span class="log-title">${escapeHtml(book.title)}</span><span class="log-author">${escapeHtml(book.author)}</span></span>`;
+          btn.addEventListener("click", () => openCard(book));
+          btn.addEventListener("mouseenter", () => spotlight(book, true));
+          btn.addEventListener("mouseleave", () => spotlight(book, false));
+          btn.addEventListener("focus", () => spotlight(book, true));
+          btn.addEventListener("blur", () => spotlight(book, false));
+          li.appendChild(btn);
+          ol.appendChild(li);
+          logButtons.set(book, btn);
+          jobs.push([book, btn.querySelector(".log-thumb")]);
+        });
+        logEl.appendChild(ol);
+      });
+      queueCovers(jobs);
+    }
+
+    /* ---------- Lamp (dark mode) ---------- */
+    const lamp = document.getElementById("lamp");
+    lamp.addEventListener("click", () => {
+      const off = lamp.closest(".paper").classList.toggle("lights-off");
+      lamp.setAttribute("aria-pressed", String(!off));
+      lamp.setAttribute("aria-label", off ? "Lamp: lights off. Click to turn the lights on" : "Lamp: lights on. Click to turn the lights off");
+      document.getElementById("lamp-label").textContent = off ? "← turn the lights back on" : "← turn the lights off";
+    });
+
+    /* ---------- Go ---------- */
+    getBooks().then((books) => {
+      document.getElementById("count").textContent =
+        `${books.length} book${books.length === 1 ? "" : "s"} read and counting`;
+      renderLog(books);
+      render(books);
+      let last = [shelvesEl.clientWidth, innerHeight], timer;
+      addEventListener("resize", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (Math.abs(shelvesEl.clientWidth - last[0]) > 30 || Math.abs(innerHeight - last[1]) > 30) {
+            last = [shelvesEl.clientWidth, innerHeight];
+            render(books);
+          }
+        }, 150);
+      });
+    }).catch((error) => {
+      console.error(error);
+      shelvesEl.innerHTML = '<p class="status">The shelves are being dusted. Please check back soon.</p>';
+    });
+  </script>
+</body>
+</html>
