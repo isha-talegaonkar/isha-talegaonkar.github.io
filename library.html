@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>My Reading Library · Isha Talegaonkar</title>
   <meta name="description" content="An illustrated bookshelf of books I have read." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Isha Talegaonkar">
+  <meta property="og:title" content="My Reading Library · Isha Talegaonkar">
+  <meta property="og:description" content="An illustrated bookshelf of books I have read.">
+  <meta property="og:url" content="https://isha-talegaonkar.github.io/library.html">
+  <meta property="og:image" content="https://isha-talegaonkar.github.io/assets/profile-photo.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="theme.js?v=2"></script>
-  <link rel="stylesheet" href="style.css?v=20">
+  <script src="theme.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=22">
   <script data-goatcounter="https://isha-talegaonkar.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <style>
@@ -248,6 +255,7 @@
 
     @media (max-width: 560px) {
       :root { --shelf-h: 104px; }
+      :root[data-theme="dark"] .heading { padding-top: 84px; }
       .card-inner { grid-template-columns: 1fr; }
       .card-cover { width: 96px; justify-content: flex-start; }
     }
@@ -346,7 +354,7 @@
   <main id="main" class="library-main">
     <div class="container">
     <section class="paper" aria-labelledby="library-title">
-      <button type="button" class="lamp" id="lamp" aria-pressed="true" aria-label="Lamp: lights on. Click to turn the lights off">
+      <button type="button" class="lamp" id="lamp" aria-label="Turn the lights off">
         <svg viewBox="0 0 54 96" aria-hidden="true">
           <path d="M27 0 V40" stroke="#8a7458" stroke-width="1.6"/>
           <path d="M23 40 h8 v6 h-8 z" fill="#c9a160"/>
@@ -383,7 +391,7 @@
         <p id="card-meta" class="card-meta"></p>
         <div id="card-review" class="card-review"></div>
         <div class="card-actions">
-          <a id="card-link" class="card-link" target="_blank" rel="noopener noreferrer" hidden>See it on StoryGraph ↗</a>
+          <a id="card-link" class="card-link" target="_blank" rel="noopener noreferrer" hidden>See it on StoryGraph <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
       </div>
     </div>
@@ -983,8 +991,7 @@
     const lamp = document.getElementById("lamp");
     lamp.addEventListener("click", () => {
       const off = lamp.closest(".paper").classList.toggle("lights-off");
-      lamp.setAttribute("aria-pressed", String(!off));
-      lamp.setAttribute("aria-label", off ? "Lamp: lights off. Click to turn the lights on" : "Lamp: lights on. Click to turn the lights off");
+      lamp.setAttribute("aria-label", off ? "Turn the lights back on" : "Turn the lights off");
       document.getElementById("lamp-label").textContent = off ? "← turn the lights back on" : "← turn the lights off";
     });
 
