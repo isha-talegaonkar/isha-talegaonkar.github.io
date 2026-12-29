@@ -491,7 +491,13 @@ main:focus { outline: none; }
   .post:hover { transform: none; }
 }
 h2 + .project-list > .work-item:first-child,
+h2 + .publication-list > .work-item:first-child,
 .section-intro + .project-list > .work-item:first-child { border-top: 0; padding-top: 6px; }
+/* Publications: give each section a clear start and end */
+.publication-section + .publication-section { margin-top: 88px; }
+.publication-section > h2 { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 2px solid var(--text); }
+.section-count { font-family: "Inter", system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.publication-section .work-item:last-child { border-bottom: 0; }
 h2.plain-heading { margin-bottom: 4px; padding-bottom: 0; border-bottom: 0; }
 .section-intro { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
 
